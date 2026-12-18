@@ -118,7 +118,7 @@ button,input,select{font:inherit}
   flex:1;
   border:0;
   background:transparent;
-  padding:12px;
+  padding:12px 7px;
   border-radius:9px;
   font-weight:700;
   color:var(--muted);
@@ -293,6 +293,87 @@ td {
   margin-bottom:5px;
 }
 
+/* Collection Summary */
+
+.collection-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:18px;
+}
+
+.collection-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:21px;
+  box-shadow:var(--shadow);
+}
+
+.collection-card .collection-label {
+  font-size:13px;
+  color:var(--muted);
+  font-weight:650;
+}
+
+.collection-card .collection-value {
+  font-size:27px;
+  font-weight:800;
+  margin-top:12px;
+  letter-spacing:-.6px;
+  overflow-wrap:anywhere;
+}
+
+.collection-card .collection-hint {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.collection-icon {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#f0efff;
+  color:var(--accent);
+  font-size:19px;
+  margin-bottom:15px;
+}
+
+.collection-card.grand {
+  grid-column:span 2;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;
+  border:0;
+}
+
+.collection-card.grand .collection-label,
+.collection-card.grand .collection-hint {
+  color:#ffffffc9;
+}
+
+.collection-card.grand .collection-icon {
+  background:#ffffff25;
+  color:white;
+}
+
+.collection-card.grand .collection-value {
+  font-size:32px;
+}
+
+.collection-note {
+  background:#fafaff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin-top:17px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
 /* Delete Confirmation */
 
 .modal {
@@ -349,7 +430,7 @@ td {
   color:white;
 }
 
-/* Success Toast */
+/* Success Popup */
 
 .toast {
   position:fixed;
@@ -403,7 +484,12 @@ td {
   .filters{width:100%}
   .filters select{flex:1;min-width:0}
   .tabs{position:sticky;top:0;z-index:10}
-  .tab{padding:13px 7px;font-size:13px}
+  .tab{padding:13px 5px;font-size:11px}
+  .collection-grid{grid-template-columns:1fr}
+  .collection-card.grand{grid-column:span 1}
+  .collection-card{padding:18px}
+  .collection-card .collection-value{font-size:24px}
+  .collection-card.grand .collection-value{font-size:28px}
   input,select{font-size:16px}
 }
 </style>
@@ -424,7 +510,7 @@ td {
   <div class="badge">● SAVED ON THIS DEVICE</div>
 </header>
 
-<!-- STATISTICS -->
+<!-- DASHBOARD STATISTICS -->
 
 <section class="stats">
 
@@ -464,6 +550,10 @@ td {
 
   <button class="tab" data-page="historyPage">
     ☷ History
+  </button>
+
+  <button class="tab" data-page="collectionPage">
+    ₹ Collection
   </button>
 
 </div>
@@ -612,13 +702,120 @@ Add your first rent payment.
 </section>
 </section>
 
+<!-- COLLECTION SUMMARY PAGE -->
+
+<section class="page" id="collectionPage">
+
+<section class="panel">
+
+<h2>Collection Summary</h2>
+
+<p class="sub">
+Your total rent collection from all sources.
+</p>
+
+<div class="collection-grid">
+
+<!-- HOUSE COLLECTION -->
+
+<div class="collection-card">
+
+<div class="collection-icon">⌂</div>
+
+<div class="collection-label">
+Total House Collection
+</div>
+
+<div class="collection-value" id="houseCollection">
+₹0
+</div>
+
+<div class="collection-hint">
+House 1 + House 2 + House 3
+</div>
+
+</div>
+
+<!-- CAR COLLECTION -->
+
+<div class="collection-card">
+
+<div class="collection-icon">🚗</div>
+
+<div class="collection-label">
+Car Collection
+</div>
+
+<div class="collection-value" id="carCollection">
+₹0
+</div>
+
+<div class="collection-hint">
+Car Rent only
+</div>
+
+</div>
+
+<!-- SHOP COLLECTION -->
+
+<div class="collection-card">
+
+<div class="collection-icon">🏪</div>
+
+<div class="collection-label">
+Shop Collection
+</div>
+
+<div class="collection-value" id="shopCollection">
+₹0
+</div>
+
+<div class="collection-hint">
+Shop Rent only
+</div>
+
+</div>
+
+<!-- GRAND TOTAL -->
+
+<div class="collection-card grand">
+
+<div class="collection-icon">₹</div>
+
+<div class="collection-label">
+Grand Total Collection
+</div>
+
+<div class="collection-value" id="grandCollection">
+₹0
+</div>
+
+<div class="collection-hint">
+Total collected from all rent sources
+</div>
+
+</div>
+
+</div>
+
+<div class="collection-note">
+<strong>Collection calculation:</strong><br>
+Only payments marked as Paid are included.
+Remaining payments are excluded.
+All amounts represent lifetime collections.
+</div>
+
+</section>
+
+</section>
+
 <div class="foot">
 Your data stays in this browser's local storage.
 </div>
 
 </div>
 
-<!-- DELETE POPUP -->
+<!-- DELETE CONFIRMATION POPUP -->
 
 <div class="modal" id="deleteModal">
 
@@ -735,11 +932,13 @@ function save(){
 /* SAVE SOURCE NAMES */
 
 function saveNames(){
+
   try{
     localStorage.setItem(NAME_KEY,JSON.stringify(sourceNames));
   }catch(e){
     alert('Unable to save source names.');
   }
+
 }
 
 /* HTML SECURITY */
@@ -836,9 +1035,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
 
     $(tab.dataset.page).classList.add('active');
 
-    if(tab.dataset.page==='historyPage'){
-      render();
-    }
+    render();
 
   });
 
@@ -875,8 +1072,8 @@ $('rentForm').addEventListener('submit',e=>{
 
     category:category,
 
-    // Save the source name at the time of payment.
-    // Later renaming will not affect previous records.
+    // Snapshot of source name at payment time.
+    // Future renaming won't affect old records.
 
     categoryName:sourceNames[category],
 
@@ -902,6 +1099,56 @@ $('rentForm').addEventListener('submit',e=>{
   showToast('Payment saved successfully!');
 
 });
+
+/* COLLECTION SUMMARY CALCULATION */
+
+function renderCollections(){
+
+  // Only Paid payments count as collections.
+
+  const paid=entries.filter(x=>(x.status||'Paid')==='Paid');
+
+  function getCollection(categoryList){
+
+    return paid
+      .filter(x=>categoryList.includes(x.category))
+      .reduce((sum,x)=>sum+Number(x.amount||0),0);
+
+  }
+
+  // House 1 + House 2 + House 3
+
+  const houseTotal=getCollection([
+    'House 1',
+    'House 2',
+    'House 3'
+  ]);
+
+  // Car only
+
+  const carTotal=getCollection([
+    'Car Rent'
+  ]);
+
+  // Shop only
+
+  const shopTotal=getCollection([
+    'Shop Rent'
+  ]);
+
+  // Grand total
+
+  const grandTotal=houseTotal+carTotal+shopTotal;
+
+  $('houseCollection').textContent=money(houseTotal);
+
+  $('carCollection').textContent=money(carTotal);
+
+  $('shopCollection').textContent=money(shopTotal);
+
+  $('grandCollection').textContent=money(grandTotal);
+
+}
 
 /* DASHBOARD AND HISTORY */
 
@@ -930,6 +1177,8 @@ function render(){
   $('monthTotal').textContent=money(monthly);
   $('count').textContent=entries.length;
   $('remainingTotal').textContent=money(remaining);
+
+  // History
 
   let list=entries.filter(x=>
     $('filter').value==='All'||
@@ -975,6 +1224,10 @@ function render(){
   `).join('');
 
   $('empty').style.display=list.length?'none':'block';
+
+  // Update collection summary automatically.
+
+  renderCollections();
 
 }
 
