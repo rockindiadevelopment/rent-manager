@@ -4,88 +4,1045 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rent Ledger</title>
+
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#7b8497;--line:#e8ebf2;--accent:#625cf5;--accent2:#8b85ff;--green:#159b72;--shadow:0 12px 35px rgba(27,39,75,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 8px 18px #625cf544}.brand h1{font-size:23px;margin:0;letter-spacing:-.7px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}.badge{background:#ecebff;color:var(--accent);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.stat{padding:20px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:27px;font-weight:750;margin-top:8px;letter-spacing:-.7px}.stat .hint{font-size:12px;color:var(--muted);margin-top:5px}
-.grid{display:grid;grid-template-columns:350px 1fr;gap:18px;align-items:start}.panel{padding:22px}.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}
-label{display:block;font-size:12px;font-weight:650;color:#515b70;margin:14px 0 7px}input,select{width:100%;padding:12px 13px;border:1px solid #e1e5ee;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.2s}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #625cf51c}.btn{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}.primary{width:100%;margin-top:20px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 7px 16px #625cf533}.primary:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.toolbar h2{margin:0}.filters{display:flex;gap:8px}.filters select{width:auto;min-width:130px;padding:9px 10px;font-size:12px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #f0f1f6;font-size:13px}tbody tr:last-child td{border-bottom:0}.category{display:inline-flex;padding:6px 9px;border-radius:8px;background:#f0efff;color:#5952db;font-weight:700;font-size:11px}.status{display:inline-flex;padding:6px 9px;border-radius:8px;background:#e8f8f1;color:#12835f;font-weight:700;font-size:11px}.status.unpaid{background:#fff3df;color:#b87513}.amount{font-weight:750}.delete{border:0;background:#fff0f0;color:#d44c58;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12px;font-weight:700}.empty{text-align:center;padding:38px 12px;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:15px}.stat .value{font-size:21px}.wrap{padding:22px 14px 40px}}
-@media(max-width:520px){.top{align-items:flex-start}.badge{font-size:10px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.filters select{flex:1;min-width:0}}
+:root {
+  --bg:#f4f6fb;
+  --card:#fff;
+  --ink:#172033;
+  --muted:#7b8497;
+  --line:#e8ebf2;
+  --accent:#625cf5;
+  --accent2:#8b85ff;
+  --green:#159b72;
+  --red:#d44c58;
+  --shadow:0 8px 25px rgba(27,39,75,.06);
+}
+
+*{box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+button,input,select{font:inherit}
+
+.wrap {
+  max-width:1150px;
+  margin:auto;
+  padding:25px 18px 50px;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:12px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:23px;
+}
+
+.brand h1{font-size:22px;margin:0}
+.brand p{font-size:12px;color:var(--muted);margin:3px 0}
+
+.badge {
+  background:#ecebff;
+  color:var(--accent);
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* Statistics */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:20px;
+}
+
+.stat,.panel {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+}
+
+.stat{padding:17px}
+
+.label{font-size:12px;color:var(--muted)}
+
+.value {
+  font-size:24px;
+  font-weight:750;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* Navigation */
+
+.tabs {
+  display:flex;
+  gap:9px;
+  margin-bottom:18px;
+  background:white;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+
+.tab {
+  flex:1;
+  border:0;
+  background:transparent;
+  padding:12px;
+  border-radius:9px;
+  font-weight:700;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+.tab.active {
+  background:var(--accent);
+  color:white;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.grid {
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:17px;
+  align-items:start;
+}
+
+.panel{padding:21px}
+
+.panel h2{font-size:17px;margin:0 0 5px}
+
+.sub {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 18px;
+}
+
+/* Forms */
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:650;
+  color:#515b70;
+  margin:13px 0 7px;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #e1e5ee;
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  font-size:14px;
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #625cf51c;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.primary {
+  width:100%;
+  margin-top:19px;
+  color:white;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+.primary:hover,.btn:hover{filter:brightness(.97)}
+
+.source-box {
+  background:#fafaff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin-top:16px;
+}
+
+.source-box h3{font-size:14px;margin:0 0 5px}
+
+.source-box .sub{margin-bottom:10px}
+
+/* History */
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.filters {
+  display:flex;
+  gap:8px;
+}
+
+.filters select{width:auto;min-width:120px;font-size:12px}
+
+.table-wrap{overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:570px;
+}
+
+th {
+  text-align:left;
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+  padding:12px 9px;
+  border-bottom:1px solid var(--line);
+}
+
+td {
+  padding:13px 9px;
+  border-bottom:1px solid #f0f1f6;
+  font-size:12px;
+}
+
+.category {
+  display:inline-flex;
+  padding:6px 8px;
+  border-radius:7px;
+  background:#f0efff;
+  color:#5952db;
+  font-weight:700;
+}
+
+.status {
+  padding:6px 8px;
+  border-radius:7px;
+  background:#e8f8f1;
+  color:#12835f;
+  font-weight:700;
+}
+
+.status.unpaid {
+  background:#fff3df;
+  color:#b87513;
+}
+
+.amount{font-weight:750}
+
+.delete {
+  border:0;
+  background:#fff0f0;
+  color:var(--red);
+  border-radius:7px;
+  padding:7px 9px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+}
+
+.empty {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.empty b {
+  display:block;
+  color:var(--ink);
+  margin-bottom:5px;
+}
+
+/* Delete Confirmation */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(15,20,40,.48);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal.show{display:flex}
+
+.modal-box {
+  background:white;
+  width:100%;
+  max-width:350px;
+  border-radius:17px;
+  padding:24px;
+  text-align:center;
+  box-shadow:0 15px 50px #0002;
+}
+
+.modal-icon {
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.modal-box h3{margin:0 0 8px}
+
+.modal-box p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.modal-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.modal-actions button{flex:1}
+
+.cancel {
+  background:#f0f1f6;
+  color:var(--ink);
+}
+
+.confirm {
+  background:var(--red);
+  color:white;
+}
+
+/* Success Toast */
+
+.toast {
+  position:fixed;
+  top:22px;
+  left:50%;
+  transform:translate(-50%,-20px);
+  background:#159b72;
+  color:white;
+  padding:14px 22px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:650;
+  box-shadow:0 8px 25px #0002;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s ease;
+  z-index:9999;
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+}
+
+.toast.show {
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+.foot {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+/* Mobile */
+
+@media(max-width:800px) {
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:18px 13px 40px}
+  .panel{padding:17px}
+}
+
+@media(max-width:520px) {
+  .brand h1{font-size:19px}
+  .badge{font-size:9px;padding:7px}
+  .stat{padding:14px}
+  .value{font-size:21px}
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .filters{width:100%}
+  .filters select{flex:1;min-width:0}
+  .tabs{position:sticky;top:0;z-index:10}
+  .tab{padding:13px 7px;font-size:13px}
+  input,select{font-size:16px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">⌂</div><div><h1>Rent Ledger</h1><p>Your simple rent income tracker</p></div></div>
-    <div class="badge">● SAVED ON THIS DEVICE</div>
-  </header>
 
-  <section class="stats">
-    <div class="stat"><div class="label">Total collected</div><div class="value" id="total">₹0</div><div class="hint">All recorded payments</div></div>
-    <div class="stat"><div class="label">This month</div><div class="value" id="monthTotal">₹0</div><div class="hint">Payments dated this month</div></div>
-    <div class="stat"><div class="label">Total entries</div><div class="value" id="count">0</div><div class="hint">Saved rent records</div></div>
-    <div class="stat"><div class="label">Remaining rent</div><div class="value" id="remainingTotal">₹0</div><div class="hint">Rent not received yet</div></div>
-  </section>
+<header class="top">
+  <div class="brand">
+    <div class="logo">⌂</div>
+    <div>
+      <h1>Rent Ledger</h1>
+      <p>Your simple rent income tracker</p>
+    </div>
+  </div>
+  <div class="badge">● SAVED ON THIS DEVICE</div>
+</header>
 
-  <main class="grid">
-    <section class="panel">
-      <h2>Add a payment</h2><p class="sub">Enter the rent amount and payment date.</p>
-      <form id="rentForm">
-        <label for="category">Rent type</label>
-        <select id="category" required>
-          <option value="House 1">House 1</option><option value="House 2">House 2</option><option value="House 3">House 3</option><option value="Car Rent">Car Rent</option>
-        </select>
-        <label for="date">Payment date</label><input id="date" type="date" required>
-        <label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="0.01" placeholder="e.g. 12000" required>
-        <label for="status">Payment status</label>
-        <select id="status"><option value="Paid">Paid</option><option value="Remaining">Remaining (not received)</option></select>
-        <label for="note">Note (optional)</label><input id="note" type="text" maxlength="80" placeholder="e.g. November rent">
-        <button class="btn primary" type="submit">＋ Save payment</button>
-      </form>
-    </section>
+<!-- STATISTICS -->
 
-    <section class="panel">
-      <div class="toolbar"><div><h2>Payment history</h2><p class="sub" style="margin:5px 0 0">All your saved rent entries</p></div>
-        <div class="filters"><select id="filter"><option value="All">All types</option><option>House 1</option><option>House 2</option><option>House 3</option><option>Car Rent</option></select><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Rent date</th><th>Status</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="records"></tbody></table></div>
-      <div id="empty" class="empty"><b>No payments yet</b>Add your first rent payment using the form.</div>
-    </section>
-  </main>
-  <div class="foot">Your data stays in this browser's local storage. Clearing browser data may erase it.</div>
+<section class="stats">
+
+  <div class="stat">
+    <div class="label">Total collected</div>
+    <div class="value" id="total">₹0</div>
+    <div class="hint">All paid records</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">This month</div>
+    <div class="value" id="monthTotal">₹0</div>
+    <div class="hint">Payments this month</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">Total entries</div>
+    <div class="value" id="count">0</div>
+    <div class="hint">Saved records</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">Remaining rent</div>
+    <div class="value" id="remainingTotal">₹0</div>
+    <div class="hint">Rent not received</div>
+  </div>
+
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="tabs">
+
+  <button class="tab active" data-page="addPage">
+    ＋ Add Rent
+  </button>
+
+  <button class="tab" data-page="historyPage">
+    ☷ History
+  </button>
+
 </div>
+
+<!-- ADD RENT PAGE -->
+
+<section class="page active" id="addPage">
+
+<div class="grid">
+
+<section class="panel">
+
+<h2>Add a payment</h2>
+<p class="sub">Enter your rent details.</p>
+
+<form id="rentForm">
+
+<label>Rent source</label>
+<select id="category" required></select>
+
+<label>Payment date</label>
+<input type="date" id="date" required>
+
+<label>Amount (₹)</label>
+<input type="number" id="amount"
+min="0.01" step="0.01"
+placeholder="e.g. 12000" required>
+
+<label>Payment status</label>
+<select id="status">
+<option value="Paid">Paid</option>
+<option value="Remaining">Remaining (not received)</option>
+</select>
+
+<label>Note (optional)</label>
+<input type="text" id="note"
+maxlength="80" placeholder="e.g. November rent">
+
+<button class="btn primary" type="submit">
+＋ Save Payment
+</button>
+
+</form>
+
+</section>
+
+<!-- RENT SOURCE MANAGEMENT -->
+
+<section class="panel">
+
+<h2>Rent sources</h2>
+<p class="sub">Manage your property and rent source names.</p>
+
+<div class="source-box">
+
+<h3>Change source name</h3>
+
+<p class="sub">
+Give your houses, shop or car a custom name.
+</p>
+
+<label>Select rent source</label>
+<select id="renameCategory"></select>
+
+<label>New name</label>
+<input type="text" id="newName"
+maxlength="40" placeholder="Enter custom name">
+
+<button class="btn primary" id="renameBtn" type="button">
+Save Name
+</button>
+
+</div>
+
+<div class="source-box">
+
+<h3>Important information</h3>
+
+<p class="sub" style="margin:8px 0 0;line-height:1.7">
+Changing a rent source name will only affect future payments.
+Previous payment records will keep their original names.
+</p>
+
+</div>
+
+</section>
+
+</div>
+</section>
+
+<!-- HISTORY PAGE -->
+
+<section class="page" id="historyPage">
+
+<section class="panel">
+
+<div class="toolbar">
+
+<div>
+<h2>Payment history</h2>
+<p class="sub" style="margin:5px 0 0">
+All your saved rent records.
+</p>
+</div>
+
+<div class="filters">
+
+<select id="filter">
+<option value="All">All sources</option>
+</select>
+
+<select id="sort">
+<option value="new">Newest first</option>
+<option value="old">Oldest first</option>
+</select>
+
+</div>
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Source</th>
+<th>Date</th>
+<th>Status</th>
+<th>Note</th>
+<th>Amount</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody id="records"></tbody>
+
+</table>
+
+</div>
+
+<div id="empty" class="empty">
+<b>No payments yet</b>
+Add your first rent payment.
+</div>
+
+</section>
+</section>
+
+<div class="foot">
+Your data stays in this browser's local storage.
+</div>
+
+</div>
+
+<!-- DELETE POPUP -->
+
+<div class="modal" id="deleteModal">
+
+<div class="modal-box">
+
+<div class="modal-icon">⚠️</div>
+
+<h3>Are you sure?</h3>
+
+<p>
+Do you really want to delete this payment record?
+This action cannot be undone.
+</p>
+
+<div class="modal-actions">
+
+<button class="btn cancel" id="cancelDelete">
+Cancel
+</button>
+
+<button class="btn confirm" id="confirmDelete">
+Yes, Delete
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- SUCCESS POPUP -->
+
+<div class="toast" id="toast"></div>
+
 <script>
+
 const KEY='rentLedgerRecords_v1';
+const NAME_KEY='rentLedgerSourceNames_v1';
+
+const sources=[
+  'House 1',
+  'House 2',
+  'House 3',
+  'Car Rent',
+  'Shop Rent'
+];
+
 let entries=[];
-try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[];}catch(e){entries=[];}
+let pendingDelete=null;
+let toastTimer;
+
+let sourceNames={
+  'House 1':'House 1',
+  'House 2':'House 2',
+  'House 3':'House 3',
+  'Car Rent':'Car Rent',
+  'Shop Rent':'Shop Rent'
+};
+
+/* LOAD SAVED DATA */
+
+try {
+  entries=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(!Array.isArray(entries))entries=[];
+}catch(e){entries=[];}
+
+try {
+  const saved=JSON.parse(localStorage.getItem(NAME_KEY)||'{}');
+
+  if(saved && typeof saved==='object' && !Array.isArray(saved)){
+    sourceNames={...sourceNames,...saved};
+  }
+}catch(e){}
+
 const $=id=>document.getElementById(id);
-const today=new Date();$('date').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
-const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
-function save(){localStorage.setItem(KEY,JSON.stringify(entries));render();}
-function render(){
- const now=new Date(),month=now.getMonth(),year=now.getFullYear();
- $('total').textContent=money(entries.filter(x=>(x.status||'Paid')==='Paid').reduce((s,x)=>s+Number(x.amount),0));
- $('monthTotal').textContent=money(entries.filter(x=>{const d=new Date(x.date+'T00:00:00');return (x.status||'Paid')==='Paid'&&d.getMonth()===month&&d.getFullYear()===year;}).reduce((s,x)=>s+Number(x.amount),0));
- $('count').textContent=entries.length;
- $('remainingTotal').textContent=money(entries.filter(x=>x.status==='Remaining').reduce((s,x)=>s+Number(x.amount),0));
- let list=entries.filter(x=>$('filter').value==='All'||x.category===$('filter').value);
- list.sort((a,b)=>$('sort').value==='new'?b.date.localeCompare(a.date)||b.created-a.created:a.date.localeCompare(b.date)||a.created-b.created);
- $('records').innerHTML=list.map(x=>`<tr><td><span class="category">${escapeHtml(x.category)}</span></td><td>${formatDate(x.date)}</td><td><span class="status ${x.status==='Remaining'?'unpaid':''}">${x.status||'Paid'}</span></td><td>${escapeHtml(x.note||'—')}</td><td class="amount">${money(Number(x.amount))}</td><td><button class="delete" data-id="${x.id}" aria-label="Delete entry">Delete</button></td></tr>`).join('');
- $('empty').style.display=list.length?'none':'block';
+
+/* MONEY FORMAT */
+
+const money=n=>new Intl.NumberFormat('en-IN',{
+  style:'currency',
+  currency:'INR',
+  maximumFractionDigits:2
+}).format(n);
+
+/* SUCCESS POPUP */
+
+function showToast(message){
+
+  const toast=$('toast');
+
+  toast.textContent='✓ '+message;
+
+  toast.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove('show');
+  },2500);
+
 }
-function formatDate(s){const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('rentForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;
- entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),category:$('category').value,date:$('date').value,amount,status:$('status').value,note:$('note').value.trim(),created:Date.now()});
- save();$('amount').value='';$('note').value='';$('amount').focus();
+
+/* SAVE RECORDS */
+
+function save(){
+
+  try{
+    localStorage.setItem(KEY,JSON.stringify(entries));
+    render();
+  }catch(e){
+    alert('Unable to save data. Your browser storage may be full.');
+  }
+
+}
+
+/* SAVE SOURCE NAMES */
+
+function saveNames(){
+  try{
+    localStorage.setItem(NAME_KEY,JSON.stringify(sourceNames));
+  }catch(e){
+    alert('Unable to save source names.');
+  }
+}
+
+/* HTML SECURITY */
+
+function escapeHtml(s){
+
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+
+}
+
+/* DATE FORMAT */
+
+function formatDate(s){
+
+  const [y,m,d]=s.split('-');
+
+  return `${d}/${m}/${y}`;
+
+}
+
+/* UPDATE DROPDOWNS */
+
+function updateSources(){
+
+  $('category').innerHTML=sources.map(s=>
+    `<option value="${escapeHtml(s)}">${escapeHtml(sourceNames[s])}</option>`
+  ).join('');
+
+  $('renameCategory').innerHTML=sources.map(s=>
+    `<option value="${escapeHtml(s)}">${escapeHtml(sourceNames[s])}</option>`
+  ).join('');
+
+  $('filter').innerHTML=
+    '<option value="All">All sources</option>'+
+    sources.map(s=>
+      `<option value="${escapeHtml(s)}">${escapeHtml(sourceNames[s])}</option>`
+    ).join('');
+
+}
+
+/* RENAME SOURCE */
+
+$('renameCategory').addEventListener('change',()=>{
+
+  const key=$('renameCategory').value;
+
+  $('newName').value=sourceNames[key];
+
 });
-$('records').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(confirm('Delete this payment record?')){entries=entries.filter(x=>x.id!==b.dataset.id);save();}});
-$('filter').addEventListener('change',render);$('sort').addEventListener('change',render);
+
+$('renameBtn').addEventListener('click',()=>{
+
+  const key=$('renameCategory').value;
+  const name=$('newName').value.trim();
+
+  if(!name){
+    alert('Please enter a name.');
+    return;
+  }
+
+  sourceNames[key]=name;
+
+  saveNames();
+  updateSources();
+
+  $('renameCategory').value=key;
+  $('newName').value=name;
+
+  showToast('Name updated successfully!');
+
+});
+
+/* NAVIGATION */
+
+document.querySelectorAll('.tab').forEach(tab=>{
+
+  tab.addEventListener('click',()=>{
+
+    document.querySelectorAll('.tab').forEach(t=>
+      t.classList.remove('active')
+    );
+
+    document.querySelectorAll('.page').forEach(p=>
+      p.classList.remove('active')
+    );
+
+    tab.classList.add('active');
+
+    $(tab.dataset.page).classList.add('active');
+
+    if(tab.dataset.page==='historyPage'){
+      render();
+    }
+
+  });
+
+});
+
+/* DEFAULT DATE */
+
+const today=new Date();
+
+$('date').value=[
+  today.getFullYear(),
+  String(today.getMonth()+1).padStart(2,'0'),
+  String(today.getDate()).padStart(2,'0')
+].join('-');
+
+/* ADD PAYMENT */
+
+$('rentForm').addEventListener('submit',e=>{
+
+  e.preventDefault();
+
+  const amount=Number($('amount').value);
+
+  if(!Number.isFinite(amount)||amount<=0){
+    alert('Enter a valid amount.');
+    return;
+  }
+
+  const category=$('category').value;
+
+  entries.push({
+
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+
+    category:category,
+
+    // Save the source name at the time of payment.
+    // Later renaming will not affect previous records.
+
+    categoryName:sourceNames[category],
+
+    date:$('date').value,
+
+    amount:amount,
+
+    status:$('status').value,
+
+    note:$('note').value.trim(),
+
+    created:Date.now()
+
+  });
+
+  save();
+
+  $('amount').value='';
+  $('note').value='';
+
+  $('amount').focus();
+
+  showToast('Payment saved successfully!');
+
+});
+
+/* DASHBOARD AND HISTORY */
+
+function render(){
+
+  const now=new Date();
+  const month=now.getMonth();
+  const year=now.getFullYear();
+
+  const paid=entries.filter(x=>(x.status||'Paid')==='Paid');
+
+  const total=paid.reduce((s,x)=>s+Number(x.amount||0),0);
+
+  const monthly=paid.filter(x=>{
+
+    const d=new Date(x.date+'T00:00:00');
+
+    return d.getMonth()===month&&d.getFullYear()===year;
+
+  }).reduce((s,x)=>s+Number(x.amount||0),0);
+
+  const remaining=entries.filter(x=>x.status==='Remaining')
+    .reduce((s,x)=>s+Number(x.amount||0),0);
+
+  $('total').textContent=money(total);
+  $('monthTotal').textContent=money(monthly);
+  $('count').textContent=entries.length;
+  $('remainingTotal').textContent=money(remaining);
+
+  let list=entries.filter(x=>
+    $('filter').value==='All'||
+    x.category===$('filter').value
+  );
+
+  list.sort((a,b)=>
+    $('sort').value==='new'
+    ?b.date.localeCompare(a.date)||Number(b.created||0)-Number(a.created||0)
+    :a.date.localeCompare(b.date)||Number(a.created||0)-Number(b.created||0)
+  );
+
+  $('records').innerHTML=list.map(x=>`
+
+    <tr>
+
+      <td>
+        <span class="category">
+          ${escapeHtml(x.categoryName||sourceNames[x.category]||x.category)}
+        </span>
+      </td>
+
+      <td>${formatDate(x.date)}</td>
+
+      <td>
+        <span class="status ${x.status==='Remaining'?'unpaid':''}">
+          ${escapeHtml(x.status||'Paid')}
+        </span>
+      </td>
+
+      <td>${escapeHtml(x.note||'—')}</td>
+
+      <td class="amount">${money(Number(x.amount))}</td>
+
+      <td>
+        <button class="delete" data-id="${escapeHtml(x.id)}">
+          Delete
+        </button>
+      </td>
+
+    </tr>
+
+  `).join('');
+
+  $('empty').style.display=list.length?'none':'block';
+
+}
+
+/* DELETE CONFIRMATION */
+
+$('records').addEventListener('click',e=>{
+
+  const button=e.target.closest('[data-id]');
+
+  if(!button)return;
+
+  pendingDelete=button.dataset.id;
+
+  $('deleteModal').classList.add('show');
+
+});
+
+$('cancelDelete').addEventListener('click',()=>{
+
+  pendingDelete=null;
+
+  $('deleteModal').classList.remove('show');
+
+});
+
+$('confirmDelete').addEventListener('click',()=>{
+
+  if(pendingDelete){
+
+    entries=entries.filter(x=>x.id!==pendingDelete);
+
+    save();
+
+  }
+
+  pendingDelete=null;
+
+  $('deleteModal').classList.remove('show');
+
+});
+
+$('deleteModal').addEventListener('click',e=>{
+
+  if(e.target===$('deleteModal')){
+
+    pendingDelete=null;
+
+    $('deleteModal').classList.remove('show');
+
+  }
+
+});
+
+/* FILTERS */
+
+$('filter').addEventListener('change',render);
+
+$('sort').addEventListener('change',render);
+
+/* INITIALIZE */
+
+updateSources();
+
+$('newName').value=sourceNames[$('renameCategory').value];
+
 render();
+
 </script>
+
 </body>
 </html>
